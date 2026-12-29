@@ -58,6 +58,27 @@ npm start도 같은 서버를 켭니다. 기본 실행은 실제 회사 시스�
 
 앱이 직접 실행하는 같은 원칙의 점검(`/checks`)은 **일치 11 + 미실행 5 = 16**이며, 위 표와 사례 수·번호가 다릅니다(위 표는 화면 확인 3건을 포함한 `6ba5550` 기준의 별도 측정). `/practice`의 값은 연습 경보로 계산한 [예시 화면 · 설명용 값]이라 이 표의 합계에 넣지 않았습니다.
 
+## 시연용 SDP 릴레이 연결 결과(2026-12-29)
+
+수료 후 이 앱을 **내 PC에서 실행한 시연용 SDP 릴레이**에 연결해 화면이 실제 응답을 표시하는지 확인했습니다. 실제 회사 SDP에 연결한 것이 아니므로 위 표의 C-13~C-15는 그대로 `not_run`이고, 아래 결과는 위 합계에 넣지 않습니다.
+
+- 환경: Windows 11, Node `v24.20.0`(수업 기준 24.19.0), 수업에서 제공한 시연 도구. 도구가 `on-client/student/extension.mjs`를 시작 틀 0.2.22와 합친 임시 실행본으로 켰습니다. 임시 실행본에서는 도구가 제공 연결 코드 `src/engine/sdp-host.mjs`를 고쳐 세션·기기 상태를 표시합니다. 이 저장소의 코드는 바꾸지 않았습니다.
+- 범위: 릴레이, 인증서, 접속 정책, 시험 공격 스크립트는 모두 **제공 도구**입니다. 학생이 만든 것은 받은 판정과 기록을 보여 주는 `student/extension.mjs`의 화면(「학생 구현 표시」 칸)입니다. 시연 준비와 실행에는 Claude Code의 도움을 받았습니다.
+- 확인하지 않은 것: 실제 회사 SDP, AI 사건 설명, 조치 집행. 시험 공격은 제공 스크립트가 보낸 요청 2건이며 실제 침해를 탐지한 것이 아닙니다.
+
+| 확인한 것 | 결과 | 캡처 |
+|---|---|---|
+| 보호 현황 | 「연결됨」 표시, 내 PC 실측값(제공 기능) | [화면](docs/evidence/sdp-demo-1-protection-status.png) |
+| 학습 자료실 접속 요청 | 허용(allow) | [화면](docs/evidence/sdp-demo-2-app-allow-library.png) |
+| 개발 저장소 접속 요청 | 허용(allow) | [화면](docs/evidence/sdp-demo-3-app-allow-repository.png) |
+| 업무 승인함 접속 요청 | 추가 확인 필요(challenge) | [화면](docs/evidence/sdp-demo-4-app-challenge.png) |
+| 접속 기록 | 요청별 판정·근거·규칙이 기록됨 | [화면](docs/evidence/sdp-demo-5-access-records.png) |
+| 시험 공격 2건(바꾼 토큰, 목록에 없는 앱) | 둘 다 차단되고 XDR 사건으로 기록됨 | [화면](docs/evidence/sdp-demo-6-xdr-blocked.png) |
+
+![업무 승인함 접속 요청에 추가 확인이 필요하다는 판정 화면](docs/evidence/sdp-demo-4-app-challenge.png)
+
+![바꾼 토큰과 목록에 없는 앱 요청이 차단되어 XDR 사건으로 남은 화면](docs/evidence/sdp-demo-6-xdr-blocked.png)
+
 ## SDP·XDR 관련 파일의 출처
 
 「누가 만들었나」를 구분합니다. 이 저장소의 SDP 관련 파일은 모두 시작 틀(제공)이고, XDR 판단 모듈은 방어전 1~12단계 저장소(`choi-bujang-secret-vault`)의 보너스 작업(학생이 AI와 함께 만듦)을 복사한 것입니다. 「SDR」이라는 이름의 파일은 두 저장소 어디에도 없습니다.
